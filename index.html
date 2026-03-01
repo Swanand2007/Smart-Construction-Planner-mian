@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Construction Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            background:
+                radial-gradient(circle at top, rgba(102,126,234,0.35) 0%, transparent 55%),
+                radial-gradient(circle at bottom, rgba(78,205,196,0.3) 0%, transparent 55%),
+                #040712;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .shell {
+            max-width: 980px;
+            width: 100%;
+            background: rgba(0,0,0,0.7);
+            border-radius: 26px;
+            padding: 26px 26px 30px;
+            border: 1px solid rgba(255,255,255,0.12);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.9);
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+            gap: 18px;
+        }
+        .left h1 {
+            font-size: 2.1rem;
+            margin-bottom: 6px;
+        }
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            font-size: 0.85rem;
+        }
+        .pill {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .theory {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.93;
+        }
+        .theory strong { color: #4ecdc4; }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .primary-btn {
+            padding: 13px 26px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg,#4ecdc4 0%,#45aaf2 40%,#a55eea 100%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 16px 34px rgba(0,0,0,0.85);
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+        }
+        .ghost-link {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-decoration: none;
+            color: #9adfff;
+        }
+        .ghost-link:hover { text-decoration: underline; }
+
+        .right {
+            position: relative;
+            padding: 10px 4px 4px;
+        }
+        .glass {
+            border-radius: 20px;
+            background: radial-gradient(circle at top left,
+                        rgba(102,126,234,0.55), rgba(15,32,39,0.95));
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 16px 16px 18px;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.85);
+        }
+        .glass h2 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .mini-row {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        .step-list {
+            margin-top: 10px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+        .step-list span {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            text-align: center;
+            line-height: 22px;
+            margin-right: 6px;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.8rem;
+        }
+        .corner-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translate(6px,-10px);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        @media (max-width: 780px) {
+            .shell {
+                grid-template-columns: 1fr;
+                padding: 22px 18px 24px;
+            }
+            .right { order: -1; }
+            .left h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <div class="left">
+            <h1>Smart Construction Planner</h1>
+            <div class="tagline">
+                Plan your home like an architect – in a few guided steps.
+            </div>
+
+            <div class="pill-row">
+                <div class="pill">📐 Plot analysis</div>
+                <div class="pill">💰 Cost estimation</div>
+                <div class="pill">🧭 Vastu‑aware hints</div>
+                <div class="pill">🌱 Sustainability & smart‑home ideas</div>
+            </div>
+
+            <div class="theory">
+                <strong>Why this tool?</strong><br>
+                Most owners talk to a contractor before they fully
+                understand their own plot, budget and lifestyle needs.
+                This planner quickly converts a few inputs into
+                a clear house type, rough cost band and practical notes
+                you can carry to your architect or builder.
+            </div>
+
+            <div class="actions">
+                <button class="primary-btn" onclick="window.location.href='plot.html';">
+                    Start planning → 
+                </button>
+                <a class="ghost-link" href="team.html">Meet the team</a>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="corner-tag">No sign‑up • Runs in browser</div>
+            <div class="glass">
+                <h2>How it works</h2>
+                <div class="mini-row">
+                    Just answer a few focused questions – no CAD, no
+                    complex forms. The rule‑engine combines your plot,
+                    region and lifestyle to suggest what is realistically
+                    possible.
+                </div>
+                <div class="step-list" style="margin-top:12px;">
+                    <div><span>1</span>Enter plot size, facing and region band.</div>
+                    <div><span>2</span>Add lifestyle + future expansion preferences.</div>
+                    <div><span>3</span>See suggested house category, layout and cost.</div>
+                    <div><span>4</span>Read lifestyle, sustainability and smart‑home tips; share summary on WhatsApp.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

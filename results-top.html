@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Overview – Smart Construction Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #1e3c72 0%, #0f2027 45%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        .header {
+            padding: 18px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+        }
+        .header h1 { font-size: 1.9rem; margin-bottom: 4px; }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.25);
+            font-size: 0.8rem;
+        }
+        .step-label {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 26px auto 32px;
+            padding: 0 18px;
+        }
+        .result-section {
+            background: rgba(0,0,0,0.55);
+            border-radius: 20px;
+            padding: 26px 22px 28px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .result-card {
+            background: rgba(255,255,255,0.06);
+            border-radius: 15px;
+            padding: 14px 14px 16px;
+            border-left: 4px solid #4ecdc4;
+            text-align: left;
+        }
+        .result-card h3 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: #f5a7ff;
+        }
+        .preview-section { margin: 26px 0 14px; }
+        .preview-section h2 {
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .preview-main {
+            background: rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 20px;
+            border: 1px solid rgba(78,205,196,0.6);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .preview-main::before {
+            content: "Tap for 3D references";
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(78,205,196,0.9);
+            font-size: 0.75rem;
+        }
+        .preview-visual {
+            width: 100%;
+            height: 230px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#667eea 0%,#764ba2 40%,#4ecdc4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin-bottom: 14px;
+        }
+        .preview-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .preview-feature {
+            background: rgba(0,0,0,0.45);
+            border-radius: 12px;
+            padding: 10px 11px;
+            font-size: 0.85rem;
+        }
+        .preview-feature h4 {
+            margin-bottom: 4px;
+            color: #4ecdc4;
+            font-size: 0.85rem;
+        }
+
+        .sub-section {
+            margin-top: 16px;
+            background: rgba(0,0,0,0.45);
+            border-radius: 15px;
+            padding: 15px 16px 16px;
+            font-size: 0.9rem;
+        }
+        .sub-section h3 { margin-bottom: 7px; color: #4ecdc4; }
+        .sub-section ul { margin-left: 18px; line-height: 1.5; }
+
+        .cost-breakdown table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        .cost-breakdown th,
+        .cost-breakdown td {
+            padding: 8px 6px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-align: left;
+        }
+        .cost-breakdown th { font-weight: 600; opacity: 0.9; }
+        .nav-row {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 24px;
+            margin: 4px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg,#4ecdc4,#45aaf2);
+            color: #fff;
+        }
+        .btn-ghost {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+        }
+        .btn:hover { opacity: 0.95; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);
+            border-radius: 18px;
+            padding: 18px 18px 22px;
+            max-width: 960px;
+            width: 96%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.18);
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .model-images {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 10px;
+        }
+        .model-image {
+            width: 100%;
+            height: 200px;
+            border-radius: 14px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+        @media (max-width: 640px) {
+            .header h1 { font-size: 1.55rem; }
+            .preview-main::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Smart Construction Planner</h1>
+        <div class="badge">Plan Overview & 3D Preview</div>
+        <div class="step-label">Step 3 of 4 • Overview</div>
+    </div>
+
+    <div class="container">
+        <div class="result-section">
+            <div class="result-grid">
+                <div class="result-card">
+                    <h3>📏 Total Area</h3>
+                    <div id="areaResult" style="font-size:1.4rem;font-weight:600;color:#4ecdc4;">0 sq.ft</div>
+                </div>
+                <div class="result-card">
+                    <h3>🏠 House Type</h3>
+                    <div id="houseTypeResult"></div>
+                </div>
+                <div class="result-card">
+                    <h3>🧭 Architecture</h3>
+                    <div id="architectureResult"></div>
+                </div>
+                <div class="result-card">
+                    <h3>🎨 Interior Level</h3>
+                    <div id="interiorResult"></div>
+                </div>
+            </div>
+
+            <div class="sub-section">
+                <h3>📌 Key Highlights</h3>
+                <ul>
+                    <li>Classifies house size (1BHK / 2BHK / Duplex) from available plot area.</li>
+                    <li>Applies simple Vastu‑aware orientation rules from facing direction.</li>
+                    <li>Adjusts construction and interior rate bands using region and budget.</li>
+                    <li>Prepares inputs for lifestyle, sustainability and smart‑home tips.</li>
+                </ul>
+            </div>
+
+            <div class="preview-section">
+                <h2>🏡 Expected House Structure</h2>
+                <div class="preview-main" onclick="open3DPreview()">
+                    <div class="preview-visual" id="previewVisual">
+                        🏠
+                    </div>
+                    <h3 id="previewTitle" style="color:#4ecdc4;margin-bottom:6px;">House Structure Loading...</h3>
+                    <div id="previewDesc" style="font-size:0.95rem;margin-bottom:10px;color:#e0e0ff;"></div>
+
+                    <div class="preview-info-grid">
+                        <div class="preview-feature">
+                            <h4>📏 Rooms Possible</h4>
+                            <div id="roomsCount">Loading...</div>
+                        </div>
+                        <div class="preview-feature">
+                            <h4>🚪 Entrances</h4>
+                            <div id="entrances">Loading...</div>
+                        </div>
+                        <div class="preview-feature">
+                            <h4>🌞 Windows</h4>
+                            <div id="windows">Loading...</div>
+                        </div>
+                        <div class="preview-feature">
+                            <h4>🅿 Parking</h4>
+                            <div id="parking">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-section cost-breakdown">
+                <h3>💰 Cost Breakdown (Approx.)</h3>
+                <table>
+                    <tr><th>Item</th><th>Rate / sq.ft</th><th>Total</th></tr>
+                    <tr><td>Construction</td><td id="constRate">₹0</td><td id="constTotal">₹0</td></tr>
+                    <tr><td>Interior</td><td id="intRate">₹0</td><td id="intTotal">₹0</td></tr>
+                    <tr><td>Architecture</td><td id="archRate">₹0</td><td id="archTotal">₹0</td></tr>
+                    <tr><td><strong>Total</strong></td><td></td><td id="grandTotal">₹0</td></tr>
+                </table>
+                <div id="budgetNote" style="margin-top:6px;font-size:0.8rem;opacity:0.9;"></div>
+            </div>
+
+            <div class="nav-row">
+                <button id="toBottomPage" class="btn btn-primary">Next • Detailed Suggestions →</button>
+                <button id="restartFromPlot" class="btn btn-ghost">← Back to plot / restart</button>
+            </div>
+        </div>
+
+        <div id="modelModal" class="modal">
+            <div class="modal-content">
+                <div class="close" onclick="close3DPreview()">✕</div>
+                <h2 id="modalTitle" style="text-align:center;margin-bottom:8px;">3D House References</h2>
+                <div class="model-images" id="modelImages"></div>
+                <p style="text-align:center;margin-top:10px;font-size:0.82rem;opacity:0.9;">
+                    Tap any image to open it in a new tab and zoom.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

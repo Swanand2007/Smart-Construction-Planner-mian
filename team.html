@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team – Smart Construction Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #1e3c72 0%, #0f2027 45%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .wrap {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(0,0,0,0.55);
+            border-radius: 22px;
+            padding: 24px 22px 26px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+        }
+        .top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4ecdc4, #f093fb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        h1 {
+            font-size: 1.6rem;
+        }
+        .subtitle {
+            margin-top: 2px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .tag {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            font-size: 0.8rem;
+            align-self: center;
+        }
+        .grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 12px;
+        }
+        .member {
+            position: relative;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 10px 11px 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            overflow: hidden;
+        }
+        .member::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left,
+                        rgba(102,126,234,0.28), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+        .member:hover::before { opacity: 1; }
+        .member h3 {
+            position: relative;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        .role {
+            position: relative;
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-bottom: 5px;
+        }
+        .tagline {
+            position: relative;
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+        .footer {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        a.back-btn {
+            text-decoration: none;
+            padding: 9px 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg,#4ecdc4,#45aaf2);
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        a.back-btn:hover { opacity: 0.96; }
+        @media (max-width: 640px) {
+            .wrap { padding: 20px; }
+            h1 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <div class="logo-title">
+                <div class="logo">🏗️</div>
+                <div>
+                    <h1>Smart Construction Planner</h1>
+                    <div class="subtitle">People building the planner</div>
+                </div>
+            </div>
+            <div class="tag">Plot analysis • Cost logic • Design hints</div>
+        </div>
+
+        <div class="grid">
+            <div class="member">
+                <h3>Swanand Mane</h3>
+                <div class="role">Lead Developer</div>
+                <div class="tagline">Core logic, UI and full integration of the planner.</div>
+            </div>
+            <div class="member">
+                <h3>Neel Baheti</h3>
+                <div class="role">Data & Cost Modelling</div>
+                <div class="tagline">Helps tune realistic rate bands and cost engine.</div>
+            </div>
+            <div class="member">
+                <h3>Tanmay Chikode</h3>
+                <div class="role">UX & Flow</div>
+                <div class="tagline">Keeps the steps simple and screens easy to read.</div>
+            </div>
+            <div class="member">
+                <h3>Sandip Rathod</h3>
+                <div class="role">Architecture Research</div>
+                <div class="tagline">Inputs on house types, layouts and Vastu notes.</div>
+            </div>
+            <div class="member">
+                <h3>Chandana Chavan</h3>
+                <div class="role">Content & Copy</div>
+                <div class="tagline">Writes helper hints and explanation text.</div>
+            </div>
+            <div class="member">
+                <h3>Sneha Khot</h3>
+                <div class="role">Testing</div>
+                <div class="tagline">Checks flows, edge‑cases and calculations.</div>
+            </div>
+            <div class="member">
+                <h3>Atharv Patil</h3>
+                <div class="role">Visual References</div>
+                <div class="tagline">Curates 3D inspiration images for each house type.</div>
+            </div>
+            <div class="member">
+                <h3>Shweta Mali</h3>
+                <div class="role">Sustainability & Smart‑Home</div>
+                <div class="tagline">Adds ideas on energy saving and smart‑home wiring.</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <span>Built to make plot‑planning faster, clearer and a bit more fun.</span>
+            <a class="back-btn" id="backLink" href="index.html">← Back</a>
+        </div>
+    </div>
+
+    <script>
+        const backLink = document.getElementById('backLink');
+        const ref = document.referrer || "";
+
+        if (ref.includes('plot.html')) {
+            backLink.href = 'plot.html';
+            backLink.textContent = '← Back to Planner';
+        } else if (ref.includes('index.html')) {
+            backLink.href = 'index.html';
+            backLink.textContent = '← Back to Start';
+        } else if (ref.includes('lifestyle.html')) {
+            backLink.href = 'lifestyle.html';
+            backLink.textContent = '← Back to Lifestyle';
+        } else if (ref.includes('results-top.html')) {
+            backLink.href = 'results-top.html';
+            backLink.textContent = '← Back to Overview';
+        } else if (ref.includes('results-bottom.html')) {
+            backLink.href = 'results-bottom.html';
+            backLink.textContent = '← Back to Suggestions';
+        } else {
+            backLink.href = 'index.html';
+            backLink.textContent = '← Back';
+        }
+    </script>
+</body>
+</html>

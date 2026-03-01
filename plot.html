@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plot Details – Smart Construction Planner</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #1e3c72 0%, #0f2027 45%, #000000 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        .header {
+            padding: 18px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .header h1 { font-size: 1.9rem; margin-bottom: 4px; }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.25);
+            font-size: 0.8rem;
+        }
+        .step-label {
+            margin-top: 6px;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        .top-links {
+            position: absolute;
+            right: 18px;
+            top: 14px;
+        }
+        .about-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(0,0,0,0.25);
+            color: #fff;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .about-btn:hover { background: rgba(0,0,0,0.4); }
+
+        .container {
+            max-width: 900px;
+            margin: 26px auto 32px;
+            padding: 0 18px;
+        }
+        .card {
+            background: rgba(0,0,0,0.55);
+            border-radius: 20px;
+            padding: 24px 22px 26px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+        }
+        h2 {
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+        .input-group { margin-bottom: 18px; text-align: left; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.45);
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.25s;
+        }
+        input::placeholder { color: #b9c0ff; opacity: 0.8; }
+        input:focus, select:focus {
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 1px rgba(78,205,196,0.7);
+            background: rgba(0,0,0,0.6);
+        }
+        .hint {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            margin-top: 3px;
+        }
+        button.primary {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, #4ecdc4 0%, #45aaf2 50%, #a55eea 100%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.7);
+        }
+        .steps-note {
+            margin-top: 14px;
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+        .steps-note a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .steps-note a:hover { text-decoration: underline; }
+
+        @media (max-width: 640px) {
+            .header h1 { font-size: 1.55rem; }
+            .top-links { position: static; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="top-links">
+            <button class="about-btn" type="button" onclick="window.location.href='team.html';">
+                👥 About / Team
+            </button>
+        </div>
+        <h1>Smart Construction Planner</h1>
+        <div class="badge">Interactive Plot & Cost Helper</div>
+        <div class="step-label">Step 1 of 4 • Plot Details</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>📐 Enter Plot Basics</h2>
+            <form id="plotForm">
+                <div class="input-group">
+                    <label>Plot Length (ft)</label>
+                    <input type="number" id="length" step="0.1" min="10" max="200"
+                           placeholder="e.g. 40" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Plot Width (ft)</label>
+                    <input type="number" id="width" step="0.1" min="10" max="200"
+                           placeholder="e.g. 30" required>
+                </div>
+
+                <div class="input-group">
+                    <label>🧭 Facing Direction</label>
+                    <select id="direction" required>
+                        <option value="">Select direction</option>
+                        <option value="East">East (Vastu‑positive)</option>
+                        <option value="North">North (Prosperity)</option>
+                        <option value="South">South (Energy)</option>
+                        <option value="West">West (Stability)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>📍 Region / City Band</label>
+                    <select id="region" required>
+                        <option value="">Select region band</option>
+                        <option value="Tier3">Smaller City / Tier‑3 (e.g. Kota)</option>
+                        <option value="Tier2">Tier‑2 City</option>
+                        <option value="Metro">Metro / Tier‑1</option>
+                    </select>
+                    <div class="hint">Local construction & interior rates auto‑adjust from this band.</div>
+                </div>
+
+                <div class="input-group">
+                    <label>Budget (₹)</label>
+                    <input type="number" id="budget" min="500000" max="50000000"
+                           placeholder="Total budget you want to stay near" required>
+                    <div class="hint">Planner tries to keep estimated total close to this value.</div>
+                </div>
+
+                <button class="primary" type="submit">Next • Lifestyle Details →</button>
+                <div class="steps-note">
+                    <a href="index.html">← Back to start page</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
